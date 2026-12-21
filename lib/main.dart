@@ -1,88 +1,45 @@
 import 'package:flutter/material.dart';
 
 void main() => runApp(const AurevApp());
+const ink = Color(0xFF07110E), panel = Color(0xFF101D18), green = Color(0xFF39D6A0), muted = Color(0xFF9BB2A7);
 
 class AurevApp extends StatelessWidget {
-  const AurevApp({super.key});
-
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'AUREV AI',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          brightness: Brightness.dark,
-          scaffoldBackgroundColor: const Color(0xFF07110E),
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF39D6A0),
-            brightness: Brightness.dark,
-            surface: const Color(0xFF101C18),
-          ),
-          useMaterial3: true,
-          fontFamily: 'Roboto',
-        ),
-        home: const AurevShell(),
-      );
+ const AurevApp({super.key});
+ @override Widget build(BuildContext context) => MaterialApp(title:'AUREV AI', debugShowCheckedModeBanner:false, theme:ThemeData(brightness:Brightness.dark,scaffoldBackgroundColor:ink,colorScheme:ColorScheme.fromSeed(seedColor:green,brightness:Brightness.dark),useMaterial3:true),home:const Shell());
 }
-
-class AurevShell extends StatefulWidget {
-  const AurevShell({super.key});
-  @override
-  State<AurevShell> createState() => _AurevShellState();
+class Shell extends StatefulWidget { const Shell({super.key}); @override State<Shell> createState()=>_ShellState(); }
+class _ShellState extends State<Shell> {
+ int tab=0;
+ final pages=const [Home(),Assistant(),Apps(),Automate(),SettingsPage()];
+ @override Widget build(BuildContext context)=>Scaffold(body:SafeArea(child:IndexedStack(index:tab,children:pages)),bottomNavigationBar:NavigationBar(backgroundColor:const Color(0xFF0B1712),indicatorColor:green.withValues(alpha:.16),selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:const [NavigationDestination(icon:Icon(Icons.grid_view_rounded),label:'Home'),NavigationDestination(icon:Icon(Icons.auto_awesome),label:'Assistant'),NavigationDestination(icon:Icon(Icons.hub_outlined),label:'Apps'),NavigationDestination(icon:Icon(Icons.bolt),label:'Automate'),NavigationDestination(icon:Icon(Icons.tune),label:'Settings')]));
+ }
 }
-
-class _AurevShellState extends State<AurevShell> {
-  int index = 0;
-  final pages = const [HomePage(), AssistantPage(), ConnectionsPage(), AutomationsPage(), SettingsPage()];
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(child: pages[index]),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: index,
-          onDestinationSelected: (value) => setState(() => index = value),
-          backgroundColor: const Color(0xFF0D1914),
-          indicatorColor: const Color(0xFF174A38),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.grid_view_rounded), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Assistant'),
-            NavigationDestination(icon: Icon(Icons.hub_rounded), label: 'Apps'),
-            NavigationDestination(icon: Icon(Icons.bolt_rounded), label: 'Automate'),
-            NavigationDestination(icon: Icon(Icons.tune_rounded), label: 'Settings'),
-          ],
-        ),
-      );
-}
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-  @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 28), children: [
-        Row(children: [const Icon(Icons.blur_on_rounded, color: Color(0xFF55E2AE), size: 30), const SizedBox(width: 9), const Text('AUREV', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2)), const Spacer(), IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none_rounded))]),
-        const SizedBox(height: 22),
-        const Text('Good evening.', style: TextStyle(color: Color(0xFF9DB2A8), fontSize: 15)),
-        const Text('Your day, in sync.', style: TextStyle(fontSize: 29, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 20),
-        Container(padding: const EdgeInsets.all(20), decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF164B38), Color(0xFF10251D)]), borderRadius: BorderRadius.circular(24), border: Border.all(color: const Color(0xFF2A7356))), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Row(children: [Icon(Icons.auto_awesome, color: Color(0xFF75F0BF)), SizedBox(width: 8), Text('YOUR PERSONAL AI', style: TextStyle(letterSpacing: 1.4, fontWeight: FontWeight.w700, color: Color(0xFFB8F5D9)))]), const SizedBox(height: 18), const Text('What can I take care of?', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)), const SizedBox(height: 8), const Text('Ask, plan, create or automate — you stay in control.', style: TextStyle(color: Color(0xFFC2D8CC))), const SizedBox(height: 18), FilledButton.icon(onPressed: () {}, icon: const Icon(Icons.mic_none_rounded), label: const Text('Talk to AUREV'), style: FilledButton.styleFrom(backgroundColor: const Color(0xFF65E8B5), foregroundColor: const Color(0xFF082016), padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14)))])),
-        const SizedBox(height: 24),
-        const _SectionTitle('Today at a glance'),
-        const SizedBox(height: 12),
-        const Row(children: [Expanded(child: _MetricCard(icon: Icons.mail_outline, title: 'Inbox', value: 'Connect Gmail', subtitle: 'Not connected')), SizedBox(width: 10), Expanded(child: _MetricCard(icon: Icons.calendar_month_outlined, title: 'Meetings', value: 'Connect Calendar', subtitle: 'Not connected'))]),
-        const SizedBox(height: 24),
-        const _SectionTitle('Quick actions'),
-        const SizedBox(height: 12),
-        const _ActionTile(icon: Icons.edit_note_rounded, title: 'Draft a social post', subtitle: 'Create a caption and creative brief'),
-        const _ActionTile(icon: Icons.task_alt_rounded, title: 'Plan my day', subtitle: 'Turn priorities into a clear plan'),
-        const _ActionTile(icon: Icons.alarm_add_rounded, title: 'Create a reminder', subtitle: 'Set a personal reminder'),
-        const SizedBox(height: 12),
-        const Text('MVP preview · Connect services to activate live data', style: TextStyle(color: Color(0xFF789187), fontSize: 12)),
-      ]);
-}
-
-class AssistantPage extends StatelessWidget { const AssistantPage({super.key}); @override Widget build(BuildContext context) => const _PlaceholderPage(icon: Icons.auto_awesome, title: 'Your AI assistant', subtitle: 'Text and voice commands, task planning, and permission-aware actions will live here.'); }
-class ConnectionsPage extends StatelessWidget { const ConnectionsPage({super.key}); @override Widget build(BuildContext context) => const _PlaceholderPage(icon: Icons.hub_rounded, title: 'App connections', subtitle: 'Connect providers securely with OAuth. Each provider will show its own permissions and connection status.'); }
-class AutomationsPage extends StatelessWidget { const AutomationsPage({super.key}); @override Widget build(BuildContext context) => const _PlaceholderPage(icon: Icons.bolt_rounded, title: 'Automation studio', subtitle: 'Build, pause, edit, and review scheduled workflows with an activity history.'); }
-class SettingsPage extends StatelessWidget { const SettingsPage({super.key}); @override Widget build(BuildContext context) => const _PlaceholderPage(icon: Icons.shield_outlined, title: 'Privacy & security', subtitle: 'Manage permissions, revoke connections, and review actions that need your approval.'); }
-
-class _PlaceholderPage extends StatelessWidget { final IconData icon; final String title; final String subtitle; const _PlaceholderPage({required this.icon, required this.title, required this.subtitle}); @override Widget build(BuildContext context) => Center(child: Padding(padding: const EdgeInsets.all(28), child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 54, color: const Color(0xFF62DFAF)), const SizedBox(height: 18), Text(title, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w700)), const SizedBox(height: 10), Text(subtitle, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF9BB0A5), height: 1.5))]))); }
-class _SectionTitle extends StatelessWidget { final String title; const _SectionTitle(this.title); @override Widget build(BuildContext context) => Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)); }
-class _MetricCard extends StatelessWidget { final IconData icon; final String title, value, subtitle; const _MetricCard({required this.icon, required this.title, required this.value, required this.subtitle}); @override Widget build(BuildContext context) => Container(padding: const EdgeInsets.all(15), decoration: BoxDecoration(color: const Color(0xFF101C18), borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF20372D))), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Icon(icon, color: const Color(0xFF65DDAE)), const SizedBox(height: 12), Text(title, style: const TextStyle(color: Color(0xFFA9BDB2))), const SizedBox(height: 5), Text(value, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)), const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Color(0xFF789187), fontSize: 11))])); } }
-class _ActionTile extends StatelessWidget { final IconData icon; final String title, subtitle; const _ActionTile({required this.icon, required this.title, required this.subtitle}); @override Widget build(BuildContext context) => ListTile(contentPadding: const EdgeInsets.symmetric(vertical: 4), leading: Container(width: 44, height: 44, decoration: BoxDecoration(color: const Color(0xFF153729), borderRadius: BorderRadius.circular(14)), child: Icon(icon, color: const Color(0xFF69E0B0))), title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)), subtitle: Text(subtitle, style: const TextStyle(color: Color(0xFF8EA398), fontSize: 12)), trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF769084))); }
+class Brand extends StatelessWidget { const Brand({super.key}); @override Widget build(BuildContext context)=>Row(children:[const Icon(Icons.blur_on_rounded,color:green,size:32),const SizedBox(width:9),const Text('AUREV',style:TextStyle(fontSize:21,fontWeight:FontWeight.w900,letterSpacing:2)),const Text(' AI',style:TextStyle(color:green,fontWeight:FontWeight.bold)),const Spacer(),const Chip(label:Text('MVP',style:TextStyle(color:green,fontSize:11)),backgroundColor:panel,side:BorderSide.none)]); }
+class Home extends StatelessWidget { const Home({super.key}); @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(20),children:[
+ const Brand(),const SizedBox(height:26),const Text('Good to see you.',style:TextStyle(color:muted)),const Text('Your day, in sync.',style:TextStyle(fontSize:29,fontWeight:FontWeight.w800)),const SizedBox(height:20),
+ Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF164C3B),Color(0xFF10251D)]),borderRadius:BorderRadius.circular(23),border:Border.all(color:green.withValues(alpha:.25))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('✦  YOUR PERSONAL AI',style:TextStyle(color:green,fontWeight:FontWeight.bold,letterSpacing:1.2)),const SizedBox(height:12),const Text('What can I take care of?',style:TextStyle(fontSize:22,fontWeight:FontWeight.bold)),const SizedBox(height:7),const Text('Ask, plan, draft or automate. You stay in control.'),const SizedBox(height:16),FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const Assistant())),icon:const Icon(Icons.chat_outlined),label:const Text('Open assistant'))])),
+ const SizedBox(height:24),const Text('Workspace overview',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),const SizedBox(height:10),
+ const Row(children:[Expanded(child:Metric(Icons.mail_outline,'Gmail','Not linked')),SizedBox(width:10),Expanded(child:Metric(Icons.calendar_month,'Calendar','Not linked'))]),const SizedBox(height:10),
+ const Row(children:[Expanded(child:Metric(Icons.share,'Social','Not linked')),SizedBox(width:10),Expanded(child:Metric(Icons.bolt,'Automations','0 active'))]),
+ const SizedBox(height:22),const Text('Quick actions',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)),const Action(Icons.edit_note,'Draft a social post','Create a caption and content brief'),const Action(Icons.event_available,'Plan my day','Turn priorities into a clear plan'),const Action(Icons.alarm_add,'Create a reminder','Prepare a reminder workflow'),const SizedBox(height:12),const Text('MVP preview • Connect services to activate live data.',style:TextStyle(color:muted,fontSize:12))
+ ]); }
+class Metric extends StatelessWidget { final IconData icon; final String title,value; const Metric(this.icon,this.title,this.value,{super.key}); @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(17)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon,color:green),const SizedBox(height:9),Text(title,style:const TextStyle(color:muted,fontSize:12)),const SizedBox(height:5),Text(value,style:const TextStyle(fontWeight:FontWeight.bold))])); }
+class Action extends StatelessWidget { final IconData icon; final String title,sub; const Action(this.icon,this.title,this.sub,{super.key}); @override Widget build(BuildContext context)=>ListTile(contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:panel,child:Icon(icon,color:green)),title:Text(title),subtitle:Text(sub,style:const TextStyle(color:muted,fontSize:12)),trailing:const Icon(Icons.chevron_right,color:muted)); }
+class Assistant extends StatefulWidget { const Assistant({super.key}); @override State<Assistant> createState()=>_AssistantState(); }
+class _AssistantState extends State<Assistant> {
+ final c=TextEditingController(); final msgs=<String>['Hi! I’m AUREV AI. I can help plan tasks, draft content and design workflows. Live AI and app actions will be enabled after secure backend setup.'];
+ @override void dispose(){c.dispose();super.dispose();}
+ void send(){final s=c.text.trim();if(s.isEmpty)return;setState((){msgs.add(s);msgs.add('Request saved in this preview. The AI service and connected app actions are not configured yet.');c.clear();});}
+ @override Widget build(BuildContext context)=>Column(children:[const Padding(padding:EdgeInsets.all(18),child:Brand()),const Divider(color:panel),Expanded(child:ListView(padding:const EdgeInsets.all(16),children:msgs.map((m)=>Align(alignment:msgs.indexOf(m).isOdd?Alignment.centerRight:Alignment.centerLeft,child:Container(constraints:const BoxConstraints(maxWidth:310),margin:const EdgeInsets.only(bottom:12),padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(17)),child:Text(m)))).toList())),Padding(padding:const EdgeInsets.fromLTRB(14,8,14,16),child:Row(children:[Expanded(child:TextField(controller:c,onSubmitted:(_)=>send(),decoration:const InputDecoration(hintText:'Message AUREV AI…'))),const SizedBox(width:8),IconButton.filled(onPressed:send,style:IconButton.styleFrom(backgroundColor:green,foregroundColor:ink),icon:const Icon(Icons.arrow_upward))]))]);
+ }
+class Apps extends StatelessWidget {
+ const Apps({super.key});
+ static const entries=[('Gmail','Email summaries and drafts',Icons.mail_outline),('Google Calendar','Meetings and reminders',Icons.calendar_month),('Google Drive','Find and organise files',Icons.folder_open),('YouTube','Channel planning',Icons.play_circle_outline),('Instagram','Approved social publishing',Icons.camera_alt_outlined),('Facebook','Pages and content',Icons.public),('LinkedIn','Professional posts',Icons.work_outline),('WhatsApp','Supported messaging',Icons.chat_outlined),('Canva','Creative workflows',Icons.palette_outlined),('Spotify','Library workflows where supported',Icons.music_note)];
+ @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(20),children:[const Brand(),const SizedBox(height:22),const Text('Connect your apps',style:TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const SizedBox(height:6),const Text('Every service needs its own permission and supported API access.',style:TextStyle(color:muted)),const SizedBox(height:14),...entries.map((a)=>Card(color:panel,child:ListTile(leading:CircleAvatar(backgroundColor:green.withValues(alpha:.12),child:Icon(a.$3,color:green)),title:Text(a.$1),subtitle:Text(a.$2,style:const TextStyle(color:muted,fontSize:12)),trailing:const Icon(Icons.lock_outline,color:muted),onTap:()=>ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(a.$1+' OAuth setup is not connected yet.'))))),),const Text('Snapchat and other providers can be added only where official APIs and permissions allow the requested action.',style:TextStyle(color:muted,fontSize:12))]);
+ }
+class Automate extends StatefulWidget { const Automate({super.key}); @override State<Automate> createState()=>_AutomateState(); }
+class _AutomateState extends State<Automate> {
+ final drafts=<String>[];
+ @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(20),children:[const Brand(),const SizedBox(height:22),const Text('Automation studio',style:TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const Text('Create workflows. Review sensitive actions before they run.',style:TextStyle(color:muted)),const SizedBox(height:16),FilledButton.icon(onPressed:()=>showDialog(context:context,builder:(ctx){final c=TextEditingController();return AlertDialog(backgroundColor:panel,title:const Text('New workflow'),content:TextField(controller:c,decoration:const InputDecoration(hintText:'e.g. Weekly content reminder')),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Cancel')),FilledButton(onPressed:(){if(c.text.trim().isNotEmpty)setState(()=>drafts.add(c.text.trim()));Navigator.pop(ctx);},child:const Text('Save draft'))]);}),icon:const Icon(Icons.add),label:const Text('Create workflow')),const SizedBox(height:15),if(drafts.isEmpty)const Center(child:Padding(padding:EdgeInsets.all(30),child:Text('No workflows yet. Create your first draft.',style:TextStyle(color:muted)))),...drafts.map((d)=>Card(color:panel,child:ListTile(leading:const Icon(Icons.pending_actions,color:green),title:Text(d),subtitle:const Text('Draft • Not running')))),const SizedBox(height:12),const Text('Sending, publishing, deleting and meeting changes require explicit approval.',style:TextStyle(color:muted,fontSize:12))]);
+ }
+class SettingsPage extends StatelessWidget { const SettingsPage({super.key}); @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(20),children:[const Brand(),const SizedBox(height:22),const Text('Settings',style:TextStyle(fontSize:27,fontWeight:FontWeight.w800)),const Action(Icons.security,'Security & privacy','OAuth, permissions and action approvals'),const Action(Icons.notifications_none,'Notifications','Choose which updates you receive'),const Action(Icons.person_outline,'Account','Profile and preferences'),const Action(Icons.info_outline,'About AUREV AI','Android MVP preview'),const SizedBox(height:20),const Text('Provider tokens and AI keys belong on a trusted backend, never inside the Android app or public repository.',style:TextStyle(color:muted,fontSize:12))]); }

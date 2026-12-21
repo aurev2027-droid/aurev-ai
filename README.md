@@ -1,32 +1,25 @@
 # AUREV AI
 
-AUREV AI is a privacy-first personal AI assistant for Android. This repository starts the Flutter MVP foundation: a premium dark-green dashboard, modular feature structure, integration boundaries, and a Supabase data model.
+Privacy-first personal AI assistant for Android, built with Flutter and a premium dark-green interface.
 
-## MVP scope
-
-- Flutter Android app shell with dashboard, assistant, connections, automations, and settings navigation.
-- Supabase-ready backend architecture for profiles, approved integrations, automations, and audit events.
-- Integration adapters are added only for providers with supported official APIs and completed OAuth authorization.
-- Sensitive actions (send, publish, delete, and meeting changes) require explicit confirmation.
+## Interactive MVP foundation
+- Five-tab app shell: Home, Assistant, Apps, Automate and Settings.
+- Local assistant preview with message composer (not connected to an AI model yet).
+- Provider catalogue with honest not-connected states; no fake OAuth success.
+- Local workflow draft creation; drafts do not execute.
+- Approval-first rules for publishing, sending, deleting and calendar changes.
+- Supabase schema foundation in `supabase/schema.sql`.
 
 ## Run locally
-
 1. Install Flutter stable and Android Studio / Android SDK.
-2. Run `flutter pub get`.
-3. Run `flutter run` on an Android device or emulator.
-4. Copy `.env.example` to `.env` only when wiring a local configuration loader. Never commit real secrets.
+2. Clone this repository.
+3. Run `flutter pub get`.
+4. Run `flutter run` on an Android device or emulator.
 
-## Backend setup
+## Backend and integrations
+Create a Supabase project and apply `supabase/schema.sql`. Configure authentication, Row Level Security, OAuth callbacks and provider tokens in trusted server-side functions. Every provider requires its own OAuth consent, supported API scopes and sometimes app review. Some services restrict automation; use official APIs and user-guided fallbacks only.
 
-1. Create a Supabase project.
-2. Apply `supabase/schema.sql` in the Supabase SQL editor.
-3. Enable Row Level Security and configure the policies before using real user data.
-4. Keep provider client secrets and AI model keys on a trusted backend (Supabase Edge Functions or a separate server), never in the Android app.
+Never commit OAuth secrets, service-role keys, access tokens, passwords or model API keys. Keep secrets on a trusted backend, never in the Android client or this public repository.
 
-## Integration reality
-
-AUREV AI cannot connect literally every app with one permission. Each provider needs its own OAuth consent, API access, review/verification where required, and supported scopes. Snapchat, WhatsApp, Instagram, and other platforms have restrictions; unsupported actions must fall back to user-guided workflows, not scraping or security bypasses.
-
-## Current status
-
-This is the first MVP codebase foundation, not a completed production app. OAuth provider setup, backend secrets, model selection, push delivery, platform review, device testing, and production deployment remain implementation milestones.
+## Status
+This repository contains an interactive Flutter UI prototype and backend schema foundation. The assistant response is local preview text, app cards are not connected, and automation drafts do not execute. It is not yet a production app; no APK build or device test is claimed.
